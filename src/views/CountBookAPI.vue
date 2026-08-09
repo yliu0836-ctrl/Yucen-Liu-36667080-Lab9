@@ -24,15 +24,14 @@ const getBookCount = async () => {
 <template>
   <section class="api-page">
     <p class="eyebrow">FIT5032 local API service</p>
-    <h1>Count Book API</h1>
+    <h1>Book Counter</h1>
     <p class="intro">The cloud function reads the books collection and returns the total.</p>
     <button type="button" @click="getBookCount" :disabled="loading">
       {{ loading ? 'Loading...' : 'Get Book Count' }}
     </button>
     <p v-if="error" class="error">{{ error }}</p>
     <div v-else-if="apiResponse" class="result-card">
-      <strong>{{ apiResponse.count }}</strong>
-      <span>books in Firestore</span>
+      <strong>Total number of books: {{ apiResponse.count }}</strong>
     </div>
     <pre v-if="apiResponse" class="api-response">{{ JSON.stringify(apiResponse, null, 2) }}</pre>
   </section>
